@@ -1,0 +1,137 @@
+{
+  "anchor_sample": 192,
+  "artifact_type": "winding_inference_crossings",
+  "column_spacing": 32,
+  "columns_per_axis": 3,
+  "coordinate_order": "zyx",
+  "coordinate_space": "reference zarr scale-0 voxels",
+  "core_filter_crossings_dropped": 121004,
+  "core_filter_of": "/workspace/out/whole_s1/store_team_s1/store",
+  "core_filter_radius": 230.0,
+  "core_filter_rays_dropped": 3901,
+  "core_filter_source_fingerprint": "89e6650235f3c1bf859210039b0678fd1ccb5ac25aafb79e1ff3ae3342d69532",
+  "core_filter_umbilicus_sha256": "c00ac929eb4760834412b76e41b121fcc58e509953aa17eb2acb0be3104f8978",
+  "edge_margin": 8,
+  "edge_trim": 2,
+  "fingerprint": "d399a769bfeee0a917b6e033738710ad63003a14829814274055394d2f4e1cc5",
+  "format_version": 1,
+  "model_checkpoint": "ckpt_final.pth",
+  "model_checkpoint_sha256": "805a868c5ef518e4edb567ac2ddc63dfbf870f21b1164ae1642baa1781ad8f02",
+  "num_crossings": 3462267,
+  "num_rays": 249937,
+  "num_slabs": 106684,
+  "outside": "cut",
+  "outside_run": 4,
+  "producer": "B2 build_store.py (TAUIL): windcon store_core230 with the band rays re-decoded by the team WSM",
+  "rays_cut_at_mask": 797550,
+  "rays_leaving_scan": 0,
+  "rays_under_two_crossings": 710203,
+  "sample_step_voxels": 1.0004,
+  "seed_checkpoint": "/workspace/out/whole_s1/runs/team_s1/checkpoint_fitted.ckpt",
+  "seed_rays": null,
+  "seed_spacing": 96,
+  "shards": [
+    {
+      "arrays": {
+        "crossing_level": {
+          "bytes": 6924662,
+          "dtype": "<i2",
+          "file": "crossing_level.npy",
+          "sha256": "a12c42feb549fdd87762285782e0c9ac73b4190d30ebe6e8cc2488fe2a90449d",
+          "shape": [
+            3462267
+          ]
+        },
+        "crossing_offsets": {
+          "bytes": 1999632,
+          "dtype": "<i8",
+          "file": "crossing_offsets.npy",
+          "sha256": "09fe15b3bcae824bf8a60143482c1d402998e1a16f2764a5fb074c4887434210",
+          "shape": [
+            249938
+          ]
+        },
+        "crossing_t": {
+          "bytes": 13849196,
+          "dtype": "<f4",
+          "file": "crossing_t.npy",
+          "sha256": "68cd48da6a9e98b07b612d6b07cc1282b19d6b198addff2ae5f313e07d9f02c2",
+          "shape": [
+            3462267
+          ]
+        },
+        "ray_origin_zyx": {
+          "bytes": 2999372,
+          "dtype": "<f4",
+          "file": "ray_origin_zyx.npy",
+          "sha256": "accf197f9a97778a6f8f59bf5173b59e34034343731ac91660a10680be3ae7e6",
+          "shape": [
+            249937,
+            3
+          ]
+        },
+        "ray_step_zyx": {
+          "bytes": 2999372,
+          "dtype": "<f4",
+          "file": "ray_step_zyx.npy",
+          "sha256": "72f8c6a2d874c33ab20b29e4dec18652edc8669671e0e2cf4f47b15d426638dd",
+          "shape": [
+            249937,
+            3
+          ]
+        },
+        "seed_winding": {
+          "bytes": 500002,
+          "dtype": "<i2",
+          "file": "seed_winding.npy",
+          "sha256": "d4c6514ee89d55522f662d39201ccfb6bd11c4ba0e5689efdc3944e37c47ffc3",
+          "shape": [
+            249937
+          ]
+        }
+      },
+      "name": "shard_00000",
+      "num_crossings": 3462267,
+      "num_retained_rays": 249937
+    }
+  ],
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/2",
+  "volume_scale": 1.0,
+  "winding_range": null,
+  "winding_step": 8,
+  "wsm_band_rays_replaced": 112465,
+  "wsm_band_z_mid": [
+    1500,
+    4800
+  ],
+  "wsm_checkpoint": "scrollprize/winding_surface_model atlas_joint_192_v4_step9000.pt",
+  "wsm_checkpoint_sha256": "812916b7b79d3755b71c7185bc6e80f5b454dcc01baed17cad4da55a0db8afb9",
+  "wsm_gate": {
+    "band_rays": 112465,
+    "core_dropped": 68180,
+    "crossings_raw": 2079886,
+    "dropped_same": 277249,
+    "gate_pass": true,
+    "rays_kept": 116350,
+    "rays_lost": 13,
+    "share": 1.0161,
+    "splits_core": 0,
+    "splits_phase": 6238,
+    "steps": {
+      "0": 277249,
+      "1": 1632014,
+      "2": 51097,
+      "3": 791,
+      "4": 43,
+      "5": 1,
+      "7": 1
+    },
+    "windcon_band_crossings": 1705915,
+    "within_2vx_of_windcon": 0.2439,
+    "wsm_crossings": 1733321
+  },
+  "wsm_of": "C:/WindInf/b1/data/rays/PHerc0332_whole_scroll_ray_store/store_core230",
+  "wsm_rules": "band_p>=0.5 local max, NMS 4, parabola; step=|round(dphase)| in midpoint home cube; core 230",
+  "wsm_source_fingerprint": "b9f267bfce7b64af13d67f41673a458dcc72c5285f05fa9c1d56809ada6f2637",
+  "z_range": null
+}

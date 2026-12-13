@@ -1,0 +1,118 @@
+# WSM winding constraints for the spiral fitter (PHerc0332)
+
+This repository turns the output of the team's **winding surface model** (WSM, `scrollprize/winding_surface_model`,
+code in villa #2922) into **ray winding constraints** that villa's spiral fitter (`fit_spiral.py`) reads. The output
+uses the ray-store format of windcon's winding-inference store (`winding_inference_crossings`, format 1). It was
+built and tested on PHerc0332.
+
+On Discord (9-10 Dec) the team said WSM phase can be used directly for relative winding constraints. When this was
+written (11 Dec) I found no public code that does it. This repository does it, with the rules fixed before any
+result, and a registered fit test on the team's own 0332 benchmark.
+
+## Status, 13 Dec 2026
+
+| Step | State |
+|---|---|
+| WSM inference over the 0332 band (7,617 cubes) | done, 1 h 41 min on one RTX 3090 |
+| Constraint store + sanity gate G-wsm | done, **PASS** (numbers below) |
+| Registered fit test: WSM rays against windcon's rays, annotation-free, 2 seeds, the team's `promote.py` | **running**; results will be added here, pass or fail |
+
+The bars for the fit test were written before anything ran: see [PREREG.md](PREREG.md). In short:
+- **Repro gate first:** the annotation-free fit with windcon's rays must reach f025 >= 55.0 % on seed 1. windcon
+  reports 56.70-56.88 %.
+- **Pass:** `promote.py` reports PROMOTE for WSM against windcon's rays, on both seeds. Anything else is reported as a
+  fail.
+
+## How a WSM crossing is made
+
+The rays are windcon's (same origin, same step, same 230-voxel core cut). Only the crossings and their winding
+levels are recomputed, from WSM:
+
+1. WSM runs on 192³ cubes of the 0332 masked scan, level 2 (9.596 µm). The cubes sit on a 144-voxel grid with a
+   24-voxel margin. Each ray sample reads `band_p` from the cube whose inner box holds it.
+2. A crossing is a local maximum of `band_p` >= 0.5, at least 4 samples from a stronger kept maximum. Its position
+   along the ray is refined by a parabola.
+3. WSM phase is relative inside one cube. So the step between two neighbouring crossings is
+   `|round(phase(b) - phase(a))|`, with **both** phases read in the one cube that holds their midpoint.
+   - A step of 0 means the same sheet, so the later crossing is dropped.
+   - If no single cube holds the pair, the ray is split there.
+   - Levels are the running sum of the steps, starting at 0.
+4. Rays with fewer than 2 crossings are dropped. Crossings within 230 voxels of the umbilicus are dropped, as in
+   windcon's filter.
+
+None of these numbers were changed after looking at a fit or a line score.
+
+## Numbers (`results/gate_wsm.json`)
+
+| | |
+|---|---|
+| Band rays re-decoded (mid z 1500-4800; the 51 hand-traced slice lines lie in z 1900-4400) | 112,465 |
+| WSM crossings kept / windcon crossings on the same rays | 1,733,321 / 1,705,915 (share 1.016; gate bar 0.50) |
+| Steps between neighbouring crossings: 0 / 1 / 2+ | 14.1 % / 83.2 % / 2.7 % |
+| Rays split for a phase pair no cube could hold | 6,238 |
+| WSM crossings within 2 voxels of a windcon crossing | 24.4 % |
+
+**Read the last row carefully.** At a sheet spacing of 14-17 voxels, chance agreement is about 29 %. So WSM and
+windcon put their crossings in different places. On four test cubes, WSM's peaks follow the CT: the correlation
+between band and CT is 0.57, and the CT goes from about 62 in the gaps to about 124 at the peaks. windcon's crossings
+peak on the CT only weakly. That still does not show which store counts windings correctly. The fit test decides.
+
+## The store
+
+Release asset `store_wsm_core230.tar`, about 31 MB: 249,937 rays and 3,462,267 crossings.
+
+- It is a **hybrid**. Band rays carry WSM crossings; all other rays keep windcon's, unchanged. The whole-scroll CT is
+  about 38 GB of stored chunks, more than the local disk held. The band covers every line the benchmark scores.
+- `manifest.json` keeps windcon's provenance fields (`model_checkpoint`, `seed_checkpoint`, …) for the rays it did
+  not change. The `wsm_*` fields describe the replacement, including the WSM checkpoint's SHA256 and the gate numbers.
+- To use it in a fit, give it to `fit_spiral.py` the same way as windcon's store. `scripts/run_b2.py` writes the exact
+  inputs and overrides: windcon's ray keys, and `track_inner_exclusion_radius` 230.
+
+## Pipeline
+
+The scripts are published exactly as run (line endings normalised to LF), with one exception: a local path in `run_b2.py`. Paths are constants at
+the top of each script; edit them for your machine.
+
+1. `scripts/prep.py`: which band rays, WSM cubes and CT chunks are needed (`plan.npz`).
+2. `scripts/dl_ct.py`: stream those chunks of the public 0332 scan from the open-data bucket, with a rolling cap.
+3. `scripts/infer_wsm.py`: run WSM on each cube and record `band_p` and phase at every ray sample (GPU, bf16, EMA
+   weights, memory fraction 0.8). `--test N` times N cubes.
+4. `scripts/build_store.py gate` / `write`: the rules above, the gate, then the store. It refuses to overwrite.
+   `scripts/post_infer.py` runs it after the inference.
+5. `scripts/run_b2.py`: the registered fits and `promote.py`. It needs the fitter build from
+   [b1-rays-0332](https://github.com/TAUIL-Abd-Elilah/b1-rays-0332).
+
+Diagnostics used on the test cubes are in `scripts/diagnostics/` (`align*.py`).
+
+Needs:
+- villa main f182f60bd, for `neural_tracing/winding_models/atlas_surface`. Only the model is imported; its package
+  `__init__` is skipped.
+- The WSM checkpoint `atlas_joint_192_v4_step9000.pt`, 1.95 GB.
+- windcon's public store, release `annotation-free-0332`, `store_core230`.
+- The 0332 umbilicus.
+
+Cost here: 0.95 s per cube and 11.6 GiB peak on an RTX 3090, about 17 GB of CT streamed.
+
+## Limits
+
+- One scroll, and the band only (hybrid store).
+- Phase is relative inside a cube, so a step is only read when both crossings fit in one cube. Longer gaps split the
+  ray.
+- 14 % of steps are 0, so those crossings are dropped as the same sheet. If WSM merges real neighbouring sheets, this
+  under-counts windings.
+- No parameter was tuned. That is deliberate, and it also means nothing here is optimised.
+
+## Credits
+
+- The winding surface model and its code: the Vesuvius Challenge team (`scrollprize/winding_surface_model`, villa
+  #2922).
+- Rays, store format, the core filter and `third_party/windcon/build_store.py`: windcon by Pray Apostel
+  (github.com/praysimanjuntak/windcon, MIT; licence in `third_party/windcon/LICENSE`).
+- Related: SirProdigle/windings (ray sheet-count constraints on 0332) and my
+  [b1-rays-0332](https://github.com/TAUIL-Abd-Elilah/b1-rays-0332) (windcon's rays on top of the annotated base: not
+  promoted).
+- CT: the public PHerc0332 scan, Vesuvius Challenge open data. Derived data follows the Vesuvius Challenge data terms.
+
+Licence: MIT, for the code here (see LICENSE).
+
+Developed with AI assistance (Claude Code).

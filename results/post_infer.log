@@ -1,0 +1,57 @@
+12-12 18:38:25 infer_wsm.done: ok
+12-12 18:41:13 gate rc=0
+90,014,245 sample records
+{
+ "band_rays": 112465,
+ "windcon_band_crossings": 1705915,
+ "wsm_crossings": 1733321,
+ "share": 1.0161,
+ "within_2vx_of_windcon": 0.2439,
+ "gate_pass": true,
+ "crossings_raw": 2079886,
+ "dropped_same": 277249,
+ "splits_phase": 6238,
+ "splits_core": 0,
+ "core_dropped": 68180,
+ "rays_kept": 116350,
+ "rays_lost": 13,
+ "steps": {
+  "0": 277249,
+  "1": 1632014,
+  "2": 51097,
+  "3": 791,
+  "4": 43,
+  "5": 1,
+  "7": 1
+ }
+}
+
+12-12 18:44:03 write rc=0
+90,014,245 sample records
+{
+ "band_rays": 112465,
+ "windcon_band_crossings": 1705915,
+ "wsm_crossings": 1733321,
+ "share": 1.0161,
+ "within_2vx_of_windcon": 0.2439,
+ "gate_pass": true,
+ "crossings_raw": 2079886,
+ "dropped_same": 277249,
+ "splits_phase": 6238,
+ "splits_core": 0,
+ "core_dropped": 68180,
+ "rays_kept": 116350,
+ "rays_lost": 13,
+ "steps": {
+  "0": 277249,
+  "1": 1632014,
+  "2": 51097,
+  "3": 791,
+  "4": 43,
+  "5": 1,
+  "7": 1
+ }
+}
+written C:\WindInf\wsm\store_wsm_core230: 249,937 rays, 3,462,267 crossings
+
+12-12 18:44:03 ct cache removed

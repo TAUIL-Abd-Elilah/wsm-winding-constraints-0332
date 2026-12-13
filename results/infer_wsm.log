@@ -1,0 +1,37 @@
+12-12 00:41:43 model: side 192 half_res_winding_heads False ema params 622; step 9000
+12-12 00:41:44 start: 112465 band rays, 7617 cubes, slabs 22-22, test 4
+12-12 00:42:06 test cube 22,10,13: 35527 samples, band>0.5 0.234, phase range -6.37..6.70, band shape (1, 1, 192, 192, 192), phase shape (1, 1, 192, 192, 192), 6.14 s, max mem 11.6 GiB
+12-12 00:42:07 test cube 22,11,12: 34061 samples, band>0.5 0.226, phase range -8.39..6.68, band shape (1, 1, 192, 192, 192), phase shape (1, 1, 192, 192, 192), 0.94 s, max mem 11.6 GiB
+12-12 00:42:08 test cube 22,14,10: 37273 samples, band>0.5 0.158, phase range -5.91..4.30, band shape (1, 1, 192, 192, 192), phase shape (1, 1, 192, 192, 192), 0.95 s, max mem 11.6 GiB
+12-12 00:42:09 test cube 22,14,11: 38391 samples, band>0.5 0.175, phase range -5.01..4.72, band shape (1, 1, 192, 192, 192), phase shape (1, 1, 192, 192, 192), 0.95 s, max mem 11.6 GiB
+12-12 00:42:09 slab 22: 4 cubes (4 run, 0 empty), 145,252 records, gpu 9 s, wall 25 s
+12-12 00:42:09 test done
+12-12 16:56:29 model: side 192 half_res_winding_heads False ema params 622; step 9000
+12-12 16:56:30 start: 112465 band rays, 7617 cubes, slabs 9-34, test 0
+12-12 16:56:43 slab 9: 14 cubes (11 run, 3 empty), 5,173 records, gpu 12 s, wall 13 s
+12-12 17:00:45 slab 10: 309 cubes (241 run, 68 empty), 2,080,485 records, gpu 230 s, wall 242 s
+12-12 17:04:43 slab 11: 312 cubes (238 run, 74 empty), 4,117,335 records, gpu 228 s, wall 238 s
+12-12 17:08:41 slab 12: 306 cubes (236 run, 70 empty), 4,244,676 records, gpu 227 s, wall 238 s
+12-12 17:12:45 slab 13: 307 cubes (237 run, 70 empty), 3,986,863 records, gpu 233 s, wall 244 s
+12-12 17:16:59 slab 14: 303 cubes (240 run, 63 empty), 3,552,149 records, gpu 238 s, wall 254 s
+12-12 17:21:15 slab 15: 301 cubes (243 run, 58 empty), 3,527,271 records, gpu 237 s, wall 256 s
+12-12 17:25:37 slab 16: 311 cubes (248 run, 63 empty), 3,688,099 records, gpu 241 s, wall 262 s
+12-12 17:29:58 slab 17: 316 cubes (250 run, 66 empty), 4,080,217 records, gpu 240 s, wall 261 s
+12-12 17:34:10 slab 18: 319 cubes (247 run, 72 empty), 4,038,001 records, gpu 236 s, wall 251 s
+12-12 17:38:23 slab 19: 319 cubes (244 run, 75 empty), 4,023,679 records, gpu 237 s, wall 252 s
+12-12 17:42:37 slab 20: 316 cubes (240 run, 76 empty), 3,937,067 records, gpu 238 s, wall 254 s
+12-12 17:46:49 slab 21: 314 cubes (241 run, 73 empty), 3,760,082 records, gpu 238 s, wall 252 s
+12-12 17:50:56 slab 22: 314 cubes (238 run, 76 empty), 3,999,862 records, gpu 231 s, wall 247 s
+12-12 17:54:55 slab 23: 305 cubes (231 run, 74 empty), 3,888,059 records, gpu 225 s, wall 240 s
+12-12 17:58:59 slab 24: 303 cubes (235 run, 68 empty), 3,859,190 records, gpu 229 s, wall 244 s
+12-12 18:03:02 slab 25: 307 cubes (236 run, 71 empty), 3,824,312 records, gpu 228 s, wall 243 s
+12-12 18:07:07 slab 26: 312 cubes (236 run, 76 empty), 3,862,830 records, gpu 229 s, wall 244 s
+12-12 18:11:16 slab 27: 320 cubes (239 run, 81 empty), 4,038,395 records, gpu 233 s, wall 249 s
+12-12 18:15:24 slab 28: 329 cubes (242 run, 87 empty), 4,323,073 records, gpu 232 s, wall 248 s
+12-12 18:19:46 slab 29: 337 cubes (257 run, 80 empty), 3,927,831 records, gpu 246 s, wall 261 s
+12-12 18:24:16 slab 30: 336 cubes (259 run, 77 empty), 3,840,331 records, gpu 248 s, wall 270 s
+12-12 18:28:39 slab 31: 331 cubes (253 run, 78 empty), 3,839,858 records, gpu 242 s, wall 263 s
+12-12 18:33:02 slab 32: 331 cubes (253 run, 78 empty), 3,976,213 records, gpu 241 s, wall 263 s
+12-12 18:37:25 slab 33: 318 cubes (254 run, 64 empty), 1,578,664 records, gpu 242 s, wall 262 s
+12-12 18:37:41 slab 34: 27 cubes (15 run, 12 empty), 14,530 records, gpu 14 s, wall 15 s
+12-12 18:37:41 done
