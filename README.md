@@ -65,6 +65,36 @@ Possible causes are 0-steps that merge real neighbouring sheets (14 % of steps) 
 Either would give smooth, low-jump surfaces that sit at the wrong winding. Testing that would mean changing the
 decoding rules, which would be a new registered run.
 
+### Follow-up, 14 Dec: where the count goes wrong (would a global alignment help?)
+
+sean asked on Discord whether the steps are only cube-relative or aligned globally. They are cube-relative only. So
+before building a global alignment (stitch the cubes' phases across their overlaps, then read steps), I checked
+whether it could fix what goes wrong. Rule written before the numbers: build it only if at least half of the
+disagreements with windcon are ones a global solve could flip; stop if under a quarter.
+
+`scripts/diagnostics/err_source_b2.py` (CPU, 3.5 min) re-runs the decoder exactly (it reproduces the store's counts:
+2,079,886 raw crossings, 277,249 same-sheet drops, 6,238 splits) and, for each pair of neighbouring crossings, reads
+the step in the home cube, in every other cube that holds both crossings, and from windcon's levels on the same ray.
+Windcon is the reference here, not the truth. Result in `results/err_source_b2.json`:
+
+| | pairs |
+|---|---|
+| pairs compared (windcon step defined) | 1,318,806 |
+| WSM step = windcon step | 861,706 |
+| WSM step differs from windcon | 454,466 (34.5 %) |
+| ...the other cubes' majority gives windcon's step (a global solve could flip these) | 43,837 |
+| ...the other cubes agree with the home cube | 184,264 |
+| ...no other cube holds both crossings | 219,665 |
+| rays split at cube edges | 6,238 |
+
+Fixable by alignment: 50,075 of 460,704 (11 %), so **stop**: a global alignment would not close the gap. The main
+pattern is that WSM counts fewer windings than windcon: 248,127 pairs where WSM reads 1 and windcon 2, and 153,910
+where WSM reads 0 (drops a crossing as the same sheet) and windcon 1. Only 28,149 zero-steps match a windcon 0. Even
+if every 1-vs-2 case were an artefact of interpolating windcon's levels, the fixable share stays under 25 %. So the
+problem is crossing detection inside one cube (sheets missed or merged), not how cubes line up. A next attempt should
+change how crossings are found (threshold, peak spacing, or reading the winding count from phase directly), not add
+a global solve.
+
 ## How a WSM crossing is made
 
 The rays are windcon's (same origin, same step, same 230-voxel core cut). Only the crossings and their winding
