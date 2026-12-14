@@ -1,0 +1,8 @@
+  2026-12-13 10:47:38 TSCORE Va_AFR_s1_10k f025 0.5691 f05 0.8464 held_patches 0.8278 (597 eval patches, missing 0) held_off 0.9249 train_off 0.9621; model 3ac195cbf739 at 10000 
+  2026-12-13 14:37:50 TSCORE Vb_AFR_s1_25k f025 0.5776 f05 0.8487 held_patches 0.8247 (597 eval patches, missing 0) held_off 0.9224 train_off 0.9622; model fdf8578a8917 at 25000 
+  2026-12-13 17:54:40 TSCORE Va_AFW_s1_10k f025 0.4993 f05 0.8067 held_patches 0.7922 (597 eval patches, missing 0) held_off 0.9303 train_off 0.9661; model 3b29a3854811 at 10000 
+  2026-12-13 22:41:50 TSCORE Vb_AFW_s1_25k f025 0.5028 f05 0.8074 held_patches 0.7943 (597 eval patches, missing 0) held_off 0.9316 train_off 0.9657; model dd503c0ec814 at 25000 
+  2026-12-14 01:44:11 TSCORE Va_AFR_s2_10k f025 0.5684 f05 0.8455 held_patches 0.8302 (597 eval patches, missing 0) held_off 0.9242 train_off 0.9625; model 7813af5e9289 at 10000 
+  2026-12-14 05:31:39 TSCORE Vb_AFR_s2_25k f025 0.5770 f05 0.8481 held_patches 0.8320 (597 eval patches, missing 0) held_off 0.9206 train_off 0.9620; model 668082dc9020 at 25000 
+  2026-12-14 08:15:18 TSCORE Va_AFW_s2_10k f025 0.5010 f05 0.8057 held_patches 0.7957 (597 eval patches, missing 0) held_off 0.9293 train_off 0.9656; model fb6d08cf31a8 at 10000 
+  2026-12-14 12:17:36 TSCORE Vb_AFW_s2_25k f025 0.5039 f05 0.8078 held_patches 0.7949 (597 eval patches, missing 0) held_off 0.9307 train_off 0.9646; model 19c3d0828cf5 at 25000 

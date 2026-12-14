@@ -9,19 +9,61 @@ On Discord (9-10 Dec) the team said WSM phase can be used directly for relative 
 written (11 Dec) I found no public code that does it. This repository does it, with the rules fixed before any
 result, and a registered fit test on the team's own 0332 benchmark.
 
-## Status, 13 Dec 2026
+## Status, 14 Dec 2026: done. Registered verdict NOT PROMOTED
 
 | Step | State |
 |---|---|
 | WSM inference over the 0332 band (7,617 cubes) | done, 1 h 41 min on one RTX 3090 |
 | Constraint store + sanity gate G-wsm | done, **PASS** (numbers below) |
-| Registered fit test: WSM rays against windcon's rays, annotation-free, 2 seeds, the team's `promote.py` | **running**; results will be added here, pass or fail |
+| Repro gate: annotation-free fit with windcon's rays, seed 1, f025 >= 55.0 % | **PASS**, 57.76 % |
+| Registered fit test: WSM rays against windcon's rays, annotation-free, 2 seeds, the team's `promote.py` | **FAIL: NOT PROMOTED** (f025 -7.4 points) |
 
 The bars for the fit test were written before anything ran: see [PREREG.md](PREREG.md). In short:
 - **Repro gate first:** the annotation-free fit with windcon's rays must reach f025 >= 55.0 % on seed 1. windcon
   reports 56.70-56.88 %.
 - **Pass:** `promote.py` reports PROMOTE for WSM against windcon's rays, on both seeds. Anything else is reported as a
   fail.
+
+## Results (14 Dec)
+
+Eight fits: two arms x two seeds x two stages (10k, then 25k steps from the 10k checkpoint), each followed by a
+0-step held pass that scores the 600 held-out patches (597 found). All ran once; nothing was tuned. Raw lines:
+`results/tscore_lines.txt`.
+
+| arm | seed | stage | f025 | f05 | held patches | held fibre off | jumps / 1k |
+|---|---|---|---|---|---|---|---|
+| windcon rays (RAY) | 1 | 10k | 56.91 | 84.64 | 82.78 | 92.49 | |
+| windcon rays (RAY) | 1 | 25k | **57.76** | 84.87 | 82.47 | 92.24 | 0.756 |
+| windcon rays (RAY) | 2 | 10k | 56.84 | 84.55 | 83.02 | 92.42 | |
+| windcon rays (RAY) | 2 | 25k | **57.70** | 84.81 | 83.20 | 92.06 | 0.815 |
+| WSM rays (this repo) | 1 | 10k | 49.93 | 80.67 | 79.22 | 93.03 | |
+| WSM rays (this repo) | 1 | 25k | **50.28** | 80.74 | 79.43 | 93.16 | 0.289 |
+| WSM rays (this repo) | 2 | 10k | 50.10 | 80.57 | 79.57 | 92.93 | |
+| WSM rays (this repo) | 2 | 25k | **50.39** | 80.78 | 79.49 | 93.07 | 0.355 |
+
+**The registered call.** `promote.py` (WSM against RAY, both seeds at 25k; `results/promote_WSM_vs_RAY.txt`):
+- f025 -7.48 and -7.31 points per seed, mean -7.40, CI90 [-10.6, -4.8], negative in every block split.
+- Held patches -3.37 points, CI90 [-4.9, -1.8].
+- Held fibre off +0.97 points, CI90 [-7.2, +9.8]. The mean hides two large, opposite fibres: one goes from about
+  13 % to 98 % on-sheet (+84) and another from 87 % to 11 % (-75).
+- **Verdict: NOT PROMOTED.** Decoded as written here, WSM phase gives worse winding constraints for this fit than
+  windcon's rays.
+
+**Also reported: slice-line winding jumps.** This was registered only as a number to report, with no bar.
+`scripts/jumps_paired_b2.py` uses B1's paired-line method; output in `results/jumps_WSM_vs_RAY.txt`.
+
+| seed | jumps WSM vs RAY | lines down / up / same | CI90 of the total difference |
+|---|---|---|---|
+| 1 | 44 vs 115 | 28 / 7 / 16 | [-103, -42] |
+| 2 | 54 vs 124 | 25 / 10 / 16 | [-106, -37] |
+
+With WSM rays the fit switches sheets along a traced line about 60 % less often, on both seeds. It still places
+fewer line points within a quarter winding of the truth.
+
+One reading fits both results, though it is not tested: WSM's steps are locally consistent but the count drifts.
+Possible causes are 0-steps that merge real neighbouring sheets (14 % of steps) or rays split at cube edges (6,238).
+Either would give smooth, low-jump surfaces that sit at the wrong winding. Testing that would mean changing the
+decoding rules, which would be a new registered run.
 
 ## How a WSM crossing is made
 

@@ -1,0 +1,3 @@
+seed 1 stage b: jumps WSM 44 vs RAY 115 (per 1k 0.289 vs 0.756); total diff -71, lines down 28 / up 7 / same 16, CI90 [-103, -42], churn 87 -> meets the bar
+seed 2 stage b: jumps WSM 54 vs RAY 124 (per 1k 0.355 vs 0.815); total diff -70, lines down 25 / up 10 / same 16, CI90 [-106, -37], churn 98 -> meets the bar
+JUMP CALL (B1 bar applied for reporting; B2 registered jumps as reported, no bar): WSM cuts jumps (report only, not registered for B2)
