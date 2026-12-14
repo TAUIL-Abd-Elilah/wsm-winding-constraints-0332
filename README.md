@@ -90,10 +90,12 @@ Windcon is the reference here, not the truth. Result in `results/err_source_b2.j
 Fixable by alignment: 50,075 of 460,704 (11 %), so **stop**: a global alignment would not close the gap. The main
 pattern is that WSM counts fewer windings than windcon: 248,127 pairs where WSM reads 1 and windcon 2, and 153,910
 where WSM reads 0 (drops a crossing as the same sheet) and windcon 1. Only 28,149 zero-steps match a windcon 0. Even
-if every 1-vs-2 case were an artefact of interpolating windcon's levels, the fixable share stays under 25 %. So the
-problem is crossing detection inside one cube (sheets missed or merged), not how cubes line up. A next attempt should
-change how crossings are found (threshold, peak spacing, or reading the winding count from phase directly), not add
-a global solve.
+if every 1-vs-2 case were an artefact of interpolating windcon's levels, the fixable share stays under 25 %. Both
+patterns come from the phase difference itself (the step is read from phase, not from counting peaks): inside one
+cube, WSM's phase puts fewer windings between two crossings than windcon's levels do. So the difference is in the
+phase field within a cube, not in how cubes line up, and neither a global solve nor a different peak threshold would
+remove it. Which of the two counts is right is not tested here: windcon is the reference, not the truth (its arm
+scored better on the traced lines, f025 57.7 vs 50.3). That needs the steps checked against the traced lines.
 
 ## How a WSM crossing is made
 
